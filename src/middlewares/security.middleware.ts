@@ -1,8 +1,20 @@
 import cors, { type CorsOptions } from "cors";
+import type { RequestHandler } from "express";
 import { rateLimit } from "express-rate-limit";
-import helmet from "helmet";
+import helmetImport from "helmet";
 import { env } from "../config/env.js";
 import { AppError } from "../errors/app-error.js";
+
+type HelmetOptions = {
+  contentSecurityPolicy?: boolean;
+};
+type HelmetFn = (options?: HelmetOptions) => RequestHandler;
+
+const helmet: HelmetFn =
+  typeof helmetImport === "function"
+    ? (helmetImport as unknown as HelmetFn)
+    : (helmetImport as unknown as { default: HelmetFn }).default;
+
 const corsOptions: CorsOptions = {
   origin(origin, callback) {
     if (!origin || origin === env.CORS_ORIGIN) {
@@ -16,6 +28,7 @@ const corsOptions: CorsOptions = {
   exposedHeaders: ["X-Request-Id", "RateLimit", "RateLimit-Policy"],
   maxAge: 600,
 };
+
 export const securityHeaders = helmet();
 export const documentationSecurityHeaders = helmet({
   contentSecurityPolicy: false,
