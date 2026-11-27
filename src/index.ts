@@ -27,7 +27,12 @@ vercelApp.use(async (_req, res, next) => {
   try {
     await ensureDatabase();
     next();
-  } catch {
+  } catch (error: unknown) {
+    const details =
+      error instanceof Error
+        ? { name: error.name, message: error.message }
+        : { message: String(error) };
+    console.error("No fue posible conectar con MongoDB en Vercel.", details);
     res.status(503).json({
       error: {
         code: "DATABASE_UNAVAILABLE",

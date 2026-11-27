@@ -48,6 +48,18 @@ const execute = async <T>(operation: () => Promise<T>): Promise<T> => {
   try {
     return await operation();
   } catch (error: unknown) {
+    const details =
+      error instanceof Error
+        ? {
+            name: error.name,
+            message: error.message,
+            code:
+              typeof error === "object" && error !== null && "code" in error
+                ? error.code
+                : undefined,
+          }
+        : { message: String(error) };
+    console.error("Falló una operación del repositorio de usuarios.", details);
     throw mapPersistenceError(error);
   }
 };
