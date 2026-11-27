@@ -1,6 +1,6 @@
 import cors, { type CorsOptions } from "cors";
 import type { RequestHandler } from "express";
-import { rateLimit } from "express-rate-limit";
+import { ipKeyGenerator, rateLimit } from "express-rate-limit";
 import helmetImport from "helmet";
 import { env } from "../config/env.js";
 import { AppError } from "../errors/app-error.js";
@@ -39,6 +39,7 @@ export const authRateLimiter = rateLimit({
   limit: env.AUTH_RATE_LIMIT_MAX,
   standardHeaders: "draft-8",
   legacyHeaders: false,
+  keyGenerator: (req) => ipKeyGenerator(req.ip ?? "unknown"),
   handler(_req, _res, next) {
     next(
       new AppError(

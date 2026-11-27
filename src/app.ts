@@ -1,7 +1,6 @@
 import express from "express";
 import swaggerUi from "swagger-ui-express";
 
-import { env } from "./config/env.js";
 import { openApiDocument } from "./docs/openapi.js";
 import { errorHandler } from "./middlewares/error.middleware.js";
 import { notFound } from "./middlewares/not-found.middleware.js";
@@ -20,10 +19,7 @@ import { taskRouter } from "./routes/task.routes.js";
 const app = express();
 
 app.disable("x-powered-by");
-
-if (env.TRUST_PROXY_HOPS > 0) {
-  app.set("trust proxy", env.TRUST_PROXY_HOPS);
-}
+app.set("trust proxy", 1);
 
 app.use(requestContext);
 

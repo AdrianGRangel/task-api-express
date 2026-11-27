@@ -32,15 +32,6 @@ const parsePositiveInteger = (name: string, fallback: string): number => {
   }
   return value;
 };
-const parseNonNegativeInteger = (name: string, fallback: string): number => {
-  const value = Number(process.env[name] ?? fallback);
-  if (!Number.isInteger(value) || value < 0) {
-    throw new Error(
-      `${name} debe ser un número entero mayor o igual que cero.`,
-    );
-  }
-  return value;
-};
 const parseEnvironment = (): "development" | "test" | "production" => {
   const value = process.env.NODE_ENV?.trim() || "development";
   if (value !== "development" && value !== "test" && value !== "production") {
@@ -66,7 +57,6 @@ export const env = Object.freeze({
   APP_VERSION: process.env.APP_VERSION?.trim() || "1.0.0",
   PORT: parsePort(process.env.PORT),
   PUBLIC_API_URL: parseHttpUrl("PUBLIC_API_URL"),
-  TRUST_PROXY_HOPS: parseNonNegativeInteger("TRUST_PROXY_HOPS", "0"),
   MONGODB_URI: requireValue("MONGODB_URI"),
   MONGODB_DB_NAME: requireValue("MONGODB_DB_NAME"),
   JWT_SECRET: parseJwtSecret(),

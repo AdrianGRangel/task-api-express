@@ -21,6 +21,8 @@ const ensureDatabase = async (): Promise<void> => {
 
 const vercelApp = express();
 
+vercelApp.set("trust proxy", 1);
+
 vercelApp.use(async (_req, res, next) => {
   try {
     await ensureDatabase();
