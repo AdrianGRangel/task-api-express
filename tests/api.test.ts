@@ -24,7 +24,7 @@ const taskServiceDoubles = vi.hoisted(() => ({
 }));
 vi.mock("../src/services/auth.service.js", () => authServiceDoubles);
 vi.mock("../src/services/task.service.js", () => taskServiceDoubles);
-import { app } from "../src/app.js";
+import  app  from "../src/app.js";
 import { createAccessToken } from "../src/services/token.service.js";
 const user: User = {
   id: "67112bfe47963b2be12c43a1",
