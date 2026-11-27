@@ -56,7 +56,6 @@ export const env = Object.freeze({
   NODE_ENV: parseEnvironment(),
   APP_VERSION: process.env.APP_VERSION?.trim() || "1.0.0",
   PORT: parsePort(process.env.PORT),
-  PUBLIC_API_URL: parseHttpUrl("PUBLIC_API_URL"),
   MONGODB_URI: requireValue("MONGODB_URI"),
   MONGODB_DB_NAME: requireValue("MONGODB_DB_NAME"),
   JWT_SECRET: parseJwtSecret(),

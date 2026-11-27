@@ -10,7 +10,7 @@ const start = async (): Promise<void> => {
       dbName: env.MONGODB_DB_NAME,
     });
     server = app.listen(env.PORT, "0.0.0.0", () => {
-      console.log(`API ${env.APP_VERSION} disponible en ${env.PUBLIC_API_URL}`);
+      console.log(`API ${env.APP_VERSION} disponible en el puerto ${env.PORT}`);
     });
   } catch {
     console.error(

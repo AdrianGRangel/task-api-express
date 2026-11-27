@@ -9,7 +9,7 @@ export const openApiDocument: Record<string, unknown> = {
   },
   servers: [
     {
-      url: env.PUBLIC_API_URL,
+      url: "/",
       description:
         env.NODE_ENV === "production"
           ? "Entorno de producción"
