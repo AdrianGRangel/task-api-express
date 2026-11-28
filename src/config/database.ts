@@ -1,8 +1,7 @@
 import mongoose from "mongoose";
 
-// En funciones serverless, las consultas no deben quedarse en el buffer de
-// Mongoose si MongoDB no está conectado. Ese buffer expiraba a los 10 s y
-// ocultaba la causa real del fallo en Vercel.
+// Evita que las consultas se queden esperando en el buffer de Mongoose si
+// MongoDB no está conectado; así los errores de conexión aparecen enseguida.
 mongoose.set("bufferCommands", false);
 
 export interface DatabaseConfig {
